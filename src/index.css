@@ -1,0 +1,96 @@
+:root {
+  --color-text: #1b1b1b;
+  --color-bg: #fefefe;
+  --color-primary: #4dd0e1; /* Teal */
+  --color-secondary: #9575cd; /* Purple */
+  --color-accent: #ff4081; /* Pink */
+  --btn-bg: var(--color-primary);
+  --btn-text: #ffffff;
+  --highlight: #ffd166;
+
+  --dark-text: #f5f5f5;
+  --dark-bg-red: #000000;
+  --dark-bg-blue: #0d0d0d;
+  --glow-red: #ff1744;
+  --glow-blue: #00e5ff;
+
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+/* Dark Mode Themes */
+body.dark-mode.red {
+  background: var(--dark-bg-red);
+  color: var(--dark-text);
+}
+
+body.dark-mode.blue {
+  background: var(--dark-bg-blue);
+  color: var(--dark-text);
+}
+
+/* Links and buttons */
+a {
+  color: var(--color-secondary);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+a:hover {
+  color: var(--color-accent);
+}
+button {
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+button:hover {
+  background: var(--color-accent);
+}
+
+/* Animated background blobs on hero */
+.blob-bg {
+  position: fixed;
+  top: -200px;
+  left: -200px;
+  width: 600px;
+  height: 600px;
+  background: var(--color-primary);
+  border-radius: 50%;
+  filter: blur(200px);
+  animation: float1 15s infinite ease-in-out;
+  z-index: -1;
+}
+.blob-bg2 {
+  position: fixed;
+  bottom: -250px;
+  right: -250px;
+  width: 700px;
+  height: 700px;
+  background: var(--highlight);
+  border-radius: 50%;
+  filter: blur(250px);
+  animation: float2 18s infinite ease-in-out;
+  z-index: -1;
+}
+@keyframes float1 {
+  0%,100%{transform: translate(0,0);}  
+  50%{transform: translate(-50px,50px);}
+}
+@keyframes float2 {
+  0%,100%{transform: translate(0,0);}  
+  50%{transform: translate(50px,-50px);}
+}
+html {
+  scroll-behavior: smooth;
+}
